@@ -616,7 +616,8 @@ private fun LibraryVersion(s: AppState, id: String) {
                     it.id == id && it.percent < 100 && it.error == null
                 }
             )
-    val version = verOf(s, id).orEmpty().let { if (it == "takeover") "From game folder" else it }
+val version = verOf(s, id).orEmpty().let { if (it == "takeover") "From game folder" else it }
+    val nextVersion = availableVersion(s, id)?.version
     val c = LocalNnTheme.current.colors
     when {
         downloads != null ->
@@ -624,9 +625,9 @@ private fun LibraryVersion(s: AppState, id: String) {
                 downloads!!.percent / 100f,
                 if (downloads!!.percent < 0) "Downloading" else "${downloads!!.percent}%",
             )
-        hasUpdate(s, id) ->
+        hasUpdate(s, id) && nextVersion != null ->
             Tooltip(
-                "Update to ${s.mod(id).newestRelease?.version}${if (s.settings.bool("showProfiles") && s.profiles.size > 1) " in ${s.profile().name}" else ""}"
+                "Update to $nextVersion${if (s.settings.bool("showProfiles") && s.profiles.size > 1) " in ${s.profile().name}" else ""}"
             ) {
                 control(
                     Modifier,
@@ -649,7 +650,7 @@ private fun LibraryVersion(s: AppState, id: String) {
                         )
                         Icon(NnIcons.chevr, Modifier.size(12.dp), c.accentText)
                         Label(
-                            val nextVersion = availableVersion(s, id)?.version,
+                            nextVersion,
                             color = c.accentText,
                             weight = 600,
                             width = 88f,

@@ -649,7 +649,7 @@ private fun LibraryVersion(s: AppState, id: String) {
                         )
                         Icon(NnIcons.chevr, Modifier.size(12.dp), c.accentText)
                         Label(
-                            s.mod(id).newestRelease!!.version,
+                            val nextVersion = availableVersion(s, id)?.version,
                             color = c.accentText,
                             weight = 600,
                             width = 88f,
